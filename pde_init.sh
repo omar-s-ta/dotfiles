@@ -126,8 +126,9 @@ setup_dotfiles_repo() {
 install_brew_packages() {
   [[ -f "$BREWFILE" ]] || die "Brewfile not found at $BREWFILE"
 
-  # hashicorp/tap (terraform-ls) and terraform-linters/tap (tflint — removed
-  # from homebrew-core over its BUSL license) are third-party taps. With
+  # hashicorp/tap (terraform-ls), terraform-linters/tap (tflint — removed
+  # from homebrew-core over its BUSL license) and jetbrains/utils (kotlin-lsp)
+  # are third-party taps. With
   # HOMEBREW_REQUIRE_TAP_TRUST set (as on this setup), brew refuses their
   # packages until the taps are trusted, so tap + trust them before bundling
   # so `brew bundle` installs non-interactively. All idempotent / harmless if
@@ -136,6 +137,8 @@ install_brew_packages() {
   brew trust --tap hashicorp/tap          || warn "could not trust hashicorp/tap"
   brew tap terraform-linters/tap          || warn "could not tap terraform-linters/tap"
   brew trust --tap terraform-linters/tap  || warn "could not trust terraform-linters/tap"
+  brew tap jetbrains/utils                || warn "could not tap jetbrains/utils"
+  brew trust --tap jetbrains/utils        || warn "could not trust jetbrains/utils"
 
   log "installing packages from Brewfile"
   brew bundle install --file="$BREWFILE"

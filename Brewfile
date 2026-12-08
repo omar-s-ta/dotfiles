@@ -2,16 +2,18 @@
 # Prune/regenerate as the environment changes. Each line is annotated with
 # its `brew desc`; adjust when adding packages.
 #
-# Two third-party taps are used: hashicorp/tap (terraform-ls) and
+# Three third-party taps are used: hashicorp/tap (terraform-ls),
 # terraform-linters/tap (tflint — removed from homebrew-core over its BUSL
-# license). With $HOMEBREW_REQUIRE_TAP_TRUST set, brew refuses their packages
-# until the taps are trusted, so pde_init.sh runs `brew trust --tap ...` on
-# both before bundling. Entries sourced from them are flagged
+# license) and jetbrains/utils (kotlin-lsp, the official Kotlin LSP). With
+# $HOMEBREW_REQUIRE_TAP_TRUST set, brew refuses their packages until the taps
+# are trusted, so pde_init.sh runs `brew trust --tap ...` on all of them
+# before bundling. Entries sourced from them are flagged
 # "[UNTRUSTED TAP: ...]" below.
 
 # ---- Third-party taps ----
 tap "hashicorp/tap"          # HashiCorp tools — provides terraform-ls (Terraform LSP)
 tap "terraform-linters/tap"  # tflint (dropped from homebrew-core: BUSL license)
+tap "jetbrains/utils"        # JetBrains tools — provides kotlin-lsp (official Kotlin LSP)
 
 # ---- Formulae (CLI tools), grouped by purpose ----
 #
@@ -133,8 +135,8 @@ brew "helm-ls"                             # Language server for Helm
 brew "jdtls"                               # Java language specific implementation of the Language Server Protocol
 # helix → jq-lsp
 brew "jq-lsp"                              # Jq language server
-# helix/nvim → kotlin-language-server
-brew "kotlin-language-server"              # Intelligent Kotlin support for any editor/IDE using the Language Server Protocol
+# helix/nvim → kotlin-lsp
+brew "jetbrains/utils/kotlin-lsp"          # Official Language Server Protocol for the Kotlin language [UNTRUSTED TAP: jetbrains/utils — trusted by pde_init.sh]
 # helix → lua-language-server
 brew "lua-language-server"                 # Language Server for the Lua language
 # helix → marksman

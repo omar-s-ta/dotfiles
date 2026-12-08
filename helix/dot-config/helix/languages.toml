@@ -102,6 +102,17 @@ name = "scala"
 language-servers = ["metals"]
 indent = { tab-width = 2, unit = "  " }
 
+########################  Kotlin  ########################
+# Official JetBrains server (brew JetBrains/utils/kotlin-lsp) instead of the
+# community kotlin-language-server that Helix uses by default.
+[language-server.kotlin-lsp]
+command = "kotlin-lsp"
+args = ["--stdio"]
+
+[[language]]
+name = "kotlin"
+language-servers = ["kotlin-lsp"]
+
 ########################  OCaml  ########################
 # ocamllsp is installed via opam (`opam install ocaml-lsp-server`), not brew —
 # it lives under ~/.opam/.../bin. Formatting is left to the LSP (uses
