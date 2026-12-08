@@ -30,6 +30,7 @@ local parsers = {
   "rust",
   "zig",
   "scala",
+  "kotlin",
   "ocaml",
   "ocaml_interface",
   "ocamllex",

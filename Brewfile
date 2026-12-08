@@ -133,7 +133,7 @@ brew "helm-ls"                             # Language server for Helm
 brew "jdtls"                               # Java language specific implementation of the Language Server Protocol
 # helix → jq-lsp
 brew "jq-lsp"                              # Jq language server
-# helix → kotlin-language-server
+# helix/nvim → kotlin-language-server
 brew "kotlin-language-server"              # Intelligent Kotlin support for any editor/IDE using the Language Server Protocol
 # helix → lua-language-server
 brew "lua-language-server"                 # Language Server for the Lua language
@@ -167,6 +167,8 @@ brew "ast-grep"                            # Code searching, linting, rewriting
 brew "biome"                               # Toolchain of the web
 # helix → efm-langserver → cppcheck
 brew "cppcheck"                            # Static analysis of C and C++ code
+# nvim → ktfmt (Kotlin formatter, via conform)
+brew "ktfmt"                               # Kotlin code formatter
 # standalone (Lua lint; Helix uses selene instead)
 brew "luacheck"                            # Tool for linting and static analysis of Lua code
 # helix → prettier (formatter)

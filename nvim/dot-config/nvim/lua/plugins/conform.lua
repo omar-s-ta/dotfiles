@@ -16,6 +16,11 @@ require("conform").setup({
     css = { "prettier" },
     sh = { "shfmt" },
     zig = { "zigfmt" },
+    kotlin = { "ktfmt" },
+  },
+  formatters = {
+    -- Official Kotlin conventions (4 spaces) instead of ktfmt's default Meta style (2 spaces).
+    ktfmt = { prepend_args = { "--kotlinlang-style" } },
   },
   format_on_save = function(bufnr)
     if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then

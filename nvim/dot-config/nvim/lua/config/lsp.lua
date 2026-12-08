@@ -88,4 +88,5 @@ vim.lsp.enable({
   "yamlls",
   "helm_ls",
   "zls",
+  "kotlin_language_server",
 })
