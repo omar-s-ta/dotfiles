@@ -127,8 +127,8 @@ install_brew_packages() {
   [[ -f "$BREWFILE" ]] || die "Brewfile not found at $BREWFILE"
 
   # hashicorp/tap (terraform-ls), terraform-linters/tap (tflint — removed
-  # from homebrew-core over its BUSL license) and jetbrains/utils (kotlin-lsp)
-  # are third-party taps. With
+  # from homebrew-core over its BUSL license), jetbrains/utils (kotlin-lsp)
+  # and codescene-oss/codehealth-mcp (cs-mcp) are third-party taps. With
   # HOMEBREW_REQUIRE_TAP_TRUST set (as on this setup), brew refuses their
   # packages until the taps are trusted, so tap + trust them before bundling
   # so `brew bundle` installs non-interactively. All idempotent / harmless if
@@ -139,6 +139,10 @@ install_brew_packages() {
   brew trust --tap terraform-linters/tap  || warn "could not trust terraform-linters/tap"
   brew tap jetbrains/utils                || warn "could not tap jetbrains/utils"
   brew trust --tap jetbrains/utils        || warn "could not trust jetbrains/utils"
+  # repo isn't named homebrew-*, so the tap needs its URL
+  brew tap codescene-oss/codehealth-mcp https://github.com/codescene-oss/codehealth-mcp \
+                                                || warn "could not tap codescene-oss/codehealth-mcp"
+  brew trust --tap codescene-oss/codehealth-mcp || warn "could not trust codescene-oss/codehealth-mcp"
 
   log "installing packages from Brewfile"
   brew bundle install --file="$BREWFILE"

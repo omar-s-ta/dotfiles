@@ -2,9 +2,10 @@
 # Prune/regenerate as the environment changes. Each line is annotated with
 # its `brew desc`; adjust when adding packages.
 #
-# Three third-party taps are used: hashicorp/tap (terraform-ls),
+# Four third-party taps are used: hashicorp/tap (terraform-ls),
 # terraform-linters/tap (tflint — removed from homebrew-core over its BUSL
-# license) and jetbrains/utils (kotlin-lsp, the official Kotlin LSP). With
+# license), jetbrains/utils (kotlin-lsp, the official Kotlin LSP) and
+# codescene-oss/codehealth-mcp (cs-mcp, CodeScene Code Health MCP). With
 # $HOMEBREW_REQUIRE_TAP_TRUST set, brew refuses their packages until the taps
 # are trusted, so pde_init.sh runs `brew trust --tap ...` on all of them
 # before bundling. Entries sourced from them are flagged
@@ -14,6 +15,8 @@
 tap "hashicorp/tap"          # HashiCorp tools — provides terraform-ls (Terraform LSP)
 tap "terraform-linters/tap"  # tflint (dropped from homebrew-core: BUSL license)
 tap "jetbrains/utils"        # JetBrains tools — provides kotlin-lsp (official Kotlin LSP)
+# Repo isn't named homebrew-*, so the URL must be given explicitly.
+tap "codescene-oss/codehealth-mcp", "https://github.com/codescene-oss/codehealth-mcp"  # CodeScene — provides cs-mcp (Code Health MCP server)
 
 # ---- Formulae (CLI tools), grouped by purpose ----
 #
@@ -163,6 +166,8 @@ brew "zig"                                 # Programming language designed for r
 brew "zls"                                # Language Server for Zig
 
 # -- Linters, formatters & code tools
+# pi codescene skill → mcporter → cs-mcp (Code Health MCP server)
+brew "codescene-oss/codehealth-mcp/cs-mcp" # MCP Server exposing Code Health analysis as AI-friendly tools [UNTRUSTED TAP: codescene-oss/codehealth-mcp — trusted by pde_init.sh]
 # standalone (code search/rewrite)
 brew "ast-grep"                            # Code searching, linting, rewriting
 # helix → biome (JSON LSP)
