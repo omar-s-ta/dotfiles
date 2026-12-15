@@ -2,10 +2,11 @@
 # Prune/regenerate as the environment changes. Each line is annotated with
 # its `brew desc`; adjust when adding packages.
 #
-# Four third-party taps are used: hashicorp/tap (terraform-ls),
+# Five third-party taps are used: hashicorp/tap (terraform-ls),
 # terraform-linters/tap (tflint — removed from homebrew-core over its BUSL
-# license), jetbrains/utils (kotlin-lsp, the official Kotlin LSP) and
-# codescene-oss/codehealth-mcp (cs-mcp, CodeScene Code Health MCP). With
+# license), jetbrains/utils (kotlin-lsp, the official Kotlin LSP),
+# codescene-oss/codehealth-mcp (cs-mcp, CodeScene Code Health MCP) and
+# nikitabobko/tap (aerospace, tiling window manager). With
 # $HOMEBREW_REQUIRE_TAP_TRUST set, brew refuses their packages until the taps
 # are trusted, so pde_init.sh runs `brew trust --tap ...` on all of them
 # before bundling. Entries sourced from them are flagged
@@ -17,6 +18,7 @@ tap "terraform-linters/tap"  # tflint (dropped from homebrew-core: BUSL license)
 tap "jetbrains/utils"        # JetBrains tools — provides kotlin-lsp (official Kotlin LSP)
 # Repo isn't named homebrew-*, so the URL must be given explicitly.
 tap "codescene-oss/codehealth-mcp", "https://github.com/codescene-oss/codehealth-mcp"  # CodeScene — provides cs-mcp (Code Health MCP server)
+tap "nikitabobko/tap"        # AeroSpace — provides the aerospace cask (tiling window manager)
 
 # ---- Formulae (CLI tools), grouped by purpose ----
 #
@@ -252,6 +254,10 @@ brew "rtk"                                 # CLI proxy to minimize LLM token con
 # -- AI agents
 # standalone (AI coding CLI)
 cask "claude-code@latest"           # (Claude Code) Terminal-based AI coding assistant
+
+# -- Window management
+# aerospace → aerospace (config stowed to ~/.config/aerospace)
+cask "nikitabobko/tap/aerospace"    # (AeroSpace) i3-like tiling window manager for macOS [UNTRUSTED TAP: nikitabobko/tap — trusted by pde_init.sh]
 
 # -- Fonts
 # zsh → powerlevel10k (glyphs); also terminal

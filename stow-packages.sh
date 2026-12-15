@@ -40,6 +40,7 @@ packages=(
   k9s            # ~/.config/k9s/{config,aliases}.yaml + skins/ (cluster state stays in ~/.local/share/k9s)
   process-compose # ~/.config/process-compose/{theme,settings}.yaml (Nord light TUI theme)
   efm-langserver # ~/.config/efm-langserver/config.yaml
+  aerospace      # ~/.config/aerospace/aerospace.toml (tiling WM; ~/.aerospace.toml must not exist)
 )
 
 # Clear anything that would make `stow` abort for this package. We let stow

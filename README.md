@@ -79,6 +79,7 @@ dotfiles win — see the comments in the script.
 | `k9s`             | `~/.config/k9s/{config,aliases}.yaml` + `skins/` (Nord light skin)                                 |
 | `process-compose` | `~/.config/process-compose/{theme,settings}.yaml` (Nord light TUI theme)                           |
 | `efm-langserver`  | `~/.config/efm-langserver/config.yaml`                                                             |
+| `aerospace`       | `~/.config/aerospace/aerospace.toml` (AeroSpace tiling window manager)                             |
 
 Other top-level files:
 
@@ -91,7 +92,8 @@ Other top-level files:
 - **tmux plugins** are managed by tpm and gitignored, not committed.
 - **`~/.gitconfig`** is never a stow target (git config is deployed to the XDG
   path); `pde_init.sh` removes a stray `~/.gitconfig` that would otherwise
-  shadow it.
+  shadow it. Likewise a stray `~/.aerospace.toml`, which would make AeroSpace
+  refuse the XDG config as ambiguous.
 
 ## License
 

@@ -128,7 +128,8 @@ install_brew_packages() {
 
   # hashicorp/tap (terraform-ls), terraform-linters/tap (tflint — removed
   # from homebrew-core over its BUSL license), jetbrains/utils (kotlin-lsp)
-  # and codescene-oss/codehealth-mcp (cs-mcp) are third-party taps. With
+  # codescene-oss/codehealth-mcp (cs-mcp) and nikitabobko/tap (aerospace) are
+  # third-party taps. With
   # HOMEBREW_REQUIRE_TAP_TRUST set (as on this setup), brew refuses their
   # packages until the taps are trusted, so tap + trust them before bundling
   # so `brew bundle` installs non-interactively. All idempotent / harmless if
@@ -143,6 +144,8 @@ install_brew_packages() {
   brew tap codescene-oss/codehealth-mcp https://github.com/codescene-oss/codehealth-mcp \
                                                 || warn "could not tap codescene-oss/codehealth-mcp"
   brew trust --tap codescene-oss/codehealth-mcp || warn "could not trust codescene-oss/codehealth-mcp"
+  brew tap nikitabobko/tap                || warn "could not tap nikitabobko/tap"
+  brew trust --tap nikitabobko/tap        || warn "could not trust nikitabobko/tap"
 
   log "installing packages from Brewfile"
   brew bundle install --file="$BREWFILE"
@@ -267,23 +270,26 @@ link_scripts_repo() {
 }
 
 # ---- 9. stow configs --------------------------------------------------------
-# stow-packages.sh clears its own per-package conflicts, but one git problem is
-# invisible to stow: ~/.gitconfig is NEVER a stow target (we deploy to the XDG
-# ~/.config/git/config), yet it takes PRECEDENCE over the XDG file — so a stray
-# ~/.gitconfig silently shadows our config without ever tripping a stow conflict.
-# Git creates it via any `git config --global`, and other tools may drop one too,
-# so remove it here before stowing. (Our own stow links are handled by stow.)
-clean_gitconfig_shadow() {
-  local f="$HOME/.gitconfig" target
+# stow-packages.sh clears its own per-package conflicts, but some legacy $HOME
+# files are invisible to stow: they're NEVER stow targets (we deploy to the XDG
+# path), so they never trip a stow conflict, yet they still break the XDG file:
+#   ~/.gitconfig      takes PRECEDENCE over ~/.config/git/config, silently
+#                     shadowing it. Git creates it via any `git config --global`.
+#   ~/.aerospace.toml next to ~/.config/aerospace/aerospace.toml makes AeroSpace
+#                     refuse to load either (ambiguous config).
+# Remove them here before stowing. (Our own stow links are handled by stow.)
+clean_xdg_shadow() {
+  local f="$1" xdg="$2" target
   [[ -e "$f" || -L "$f" ]] || return 0
   target="$(readlink "$f" 2>/dev/null || true)"
   [[ "$target" == *dotfiles* ]] && return 0       # already our stow link — leave it
-  warn "removing stray ~/.gitconfig that would shadow the XDG git config"
+  warn "removing stray ${f/#$HOME/~} that would shadow ${xdg/#$HOME/~}"
   rm -f "$f"
 }
 
 stow_configs() {
-  clean_gitconfig_shadow
+  clean_xdg_shadow "$HOME/.gitconfig"      "$HOME/.config/git/config"
+  clean_xdg_shadow "$HOME/.aerospace.toml" "$HOME/.config/aerospace/aerospace.toml"
   log "symlinking configs via stow"
   "$DOTFILES_DIR/stow-packages.sh"
   # bat -- and delta's syntax-theme, which reads the same cache -- only load
