@@ -92,8 +92,7 @@ local function toggle_float()
   toggle("float")
 end
 
-vim.keymap.set({ "n", "t" }, "<C-/>", toggle_split, { desc = "Toggle Terminal (split)" })
-vim.keymap.set({ "n", "t" }, "<C-_>", toggle_split, { desc = "Toggle Terminal (split)" })
+vim.keymap.set({ "n", "t" }, { "<C-/>", "<C-_>" }, toggle_split, { desc = "Toggle Terminal (split)" })
 vim.keymap.set({ "n", "t" }, "<M-/>", toggle_float, { desc = "Toggle Terminal (float)" })
 
 vim.api.nvim_create_user_command("TermToggle", toggle_split, { desc = "Toggle terminal (split)" })

@@ -22,16 +22,14 @@ local function at_root(picker)
 end
 
 -- files / buffers (lowercase = git root, uppercase = cwd)
-map("n", "<leader><space>", at_root(fzf.files), { desc = "Find Files (root)" })
-map("n", "<leader>ff", at_root(fzf.files), { desc = "Find Files (root)" })
+map("n", { "<leader><space>", "<leader>ff" }, at_root(fzf.files), { desc = "Find Files (root)" })
 map("n", "<leader>fF", fzf.files, { desc = "Find Files (cwd)" })
 map("n", "<leader>fr", fzf.oldfiles, { desc = "Recent Files" })
 map("n", "<leader>fb", fzf.buffers, { desc = "Buffers" })
 map("n", "<leader>fg", at_root(fzf.git_files), { desc = "Find Git Files" })
 
 -- grep
-map("n", "<leader>/", at_root(fzf.live_grep), { desc = "Grep (root)" })
-map("n", "<leader>sg", at_root(fzf.live_grep), { desc = "Grep (root)" })
+map("n", { "<leader>/", "<leader>sg" }, at_root(fzf.live_grep), { desc = "Grep (root)" })
 map("n", "<leader>sG", fzf.live_grep, { desc = "Grep (cwd)" })
 map("n", "<leader>sw", at_root(fzf.grep_cword), { desc = "Grep Word Under Cursor (root)" })
 map("v", "<leader>sw", at_root(fzf.grep_visual), { desc = "Grep Selection (root)" })

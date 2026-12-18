@@ -33,10 +33,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 
 -- Keymaps (buffer nav/management follows the visible tabline order).
 local map = vim.keymap.set
-map("n", "<S-h>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
-map("n", "<S-l>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
-map("n", "[b", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
-map("n", "]b", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
+map("n", { "<S-h>", "[b" }, "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
+map("n", { "<S-l>", "]b" }, "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
 map("n", "[B", "<cmd>BufferLineMovePrev<cr>", { desc = "Move Buffer Prev" })
 map("n", "]B", "<cmd>BufferLineMoveNext<cr>", { desc = "Move Buffer Next" })
 map("n", "<leader>bp", "<cmd>BufferLineTogglePin<cr>", { desc = "Toggle Pin" })
