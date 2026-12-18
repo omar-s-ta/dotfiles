@@ -20,6 +20,14 @@ map("n", "<right>", '<cmd>echo "Use l to move!!"<CR>')
 map("n", "<up>", '<cmd>echo "Use k to move!!"<CR>')
 map("n", "<down>", '<cmd>echo "Use j to move!!"<CR>')
 
+-- Clear multicursors (0.13, added with Q). The built-in key is <C-l>, which
+-- vim-tmux-navigator takes; clearing the namespace is the documented
+-- equivalent (:help mcursor-clear).
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<C-c>", function()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear Multicursors" })
+
 -- Exit terminal mode with a friendlier shortcut than <C-\><C-n>.
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
