@@ -29,7 +29,7 @@ local function show(buf, kind)
   vim.cmd("botright split")
   local win = vim.api.nvim_get_current_win()
   vim.api.nvim_win_set_buf(win, buf)
-  vim.api.nvim_win_set_height(win, math.floor(vim.o.lines * 0.3))
+  vim.api.nvim_win_resize(win, -1, math.floor(vim.o.lines * 0.3))
   -- match the float's style = "minimal": no gutter or line highlights
   local wo = vim.wo[win]
   wo.number, wo.relativenumber = false, false

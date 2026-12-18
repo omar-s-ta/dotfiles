@@ -1,4 +1,4 @@
--- Bare Neovim 0.12 config (no distro).
+-- Bare Neovim 0.13 config (no distro).
 -- Plugin manager: native vim.pack. LSP: native vim.lsp.{config,enable} + lsp/*.lua.
 -- Tooling (LSP servers, formatters, DAP adapters) comes from $PATH, not Mason.
 
